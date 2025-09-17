@@ -66,15 +66,6 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      # отладочные шаги, для проверки работы с переменными
-      - name: Debug environment variables
-        run: |
-          echo "ENDPOINT: $endpoint"
-          echo "PROJECT_ID: $project_id"
-        env:
-          allure_endpoint: ${{ env.ENDPOINT }}
-          allure_project_id: ${{ env.PROJECT_ID }}
-
       # установка allurectl (связующее звено с ТестОпс)
       - name: Install allurectl
         uses: allure-framework/setup-allurectl@v1
@@ -87,18 +78,6 @@ jobs:
       - name: Ensure allure-results directory exists
         run: |
           mkdir -p ${ALLURE_RESULTS}
-
-      # создаем переменные запуска
-      - name: Create environment.properties
-        run: python create_environment_properties.py
-        env:
-          ALLURE_RESULTS: ${{ env.ALLURE_RESULTS }}
-          BROWSER: ${{ env.BROWSER }}
-          OS: ${{ env.OS }}
-          BRANCH: ${{ env.BRANCH }}
-          GITHUB_SHA: ${{ github.sha }}
-          GITHUB_RUN_NUMBER: ${{ github.run_number }}
-          ALLURE_JOB_RUN_ID: ${{ env.ALLURE_JOB_RUN_ID }}
 
       # запускаем тесты и сразу следим за выполнением
       # отправляем данные в ТестОпс по мере поступления
